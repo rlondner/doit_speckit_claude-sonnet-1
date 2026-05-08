@@ -1,0 +1,32 @@
+----
+User
+----
+/speckit.constitution Declare principles for clean code, simple UX, responsive design, and minimal dependencies. 
+  Tech stack: NestJS for APIs, Next.js/React/Tailwind/shadcn for web frontend
+  Storage: localStorage as cache, PostgreSQL via Next.js API routes
+  API conventions: RESTful, JSON responses
+  Testing: Absolutely no testing, no unit tests, no integration tests, no end-to-end tests
+  Style: ESLint with Prettier, strict TypeScript
+This must supersede any other guidance.
+
+
+-------
+Claude
+-------
+Produced initial version of constitution.md
+
+----
+User
+----
+Misunderstanding about the use of localStorage vs. database.
+In constitution.md, changed
+
+
+- `localStorage` MUST be used only as a cache for reducing
+  redundant network requests; it MUST NOT be the source of truth
+  for any data.
+
+  to
+
+  - `localStorage` MUST be used only as a cache in demo mode where
+  no persistent database exists

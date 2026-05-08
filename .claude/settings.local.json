@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(powershell -ExecutionPolicy Bypass -File .specify/scripts/powershell/setup-plan.ps1 -Json 2>&1)",
+      "Bash(powershell -ExecutionPolicy Bypass -File .specify/scripts/powershell/update-agent-context.ps1 -AgentType claude 2>&1)",
+      "Bash(powershell -ExecutionPolicy Bypass -File .specify/scripts/powershell/check-prerequisites.ps1 -Json -PathsOnly)",
+      "Bash(powershell -ExecutionPolicy Bypass -File .specify/scripts/powershell/check-prerequisites.ps1 -Json)",
+      "Bash(powershell -ExecutionPolicy Bypass -File .specify/scripts/powershell/check-prerequisites.ps1 -Json -RequireTasks -IncludeTasks)",
+      "Bash(pnpm add:*)",
+      "Bash(pnpm dlx:*)",
+      "Bash(pnpm lint:*)",
+      "Bash(pnpm build:*)",
+      "Bash(powershell -ExecutionPolicy Bypass -File .specify/scripts/powershell/setup-plan.ps1 -Json)",
+      "Bash(find app:*)",
+      "Bash(powershell -ExecutionPolicy Bypass -File .specify/scripts/powershell/update-agent-context.ps1 -AgentType claude)",
+      "Bash(bash .specify/scripts/powershell/create-new-feature.ps1 \"edit existing goal and uncheck completed goal - add a new modal form to edit an existing goal from the list of Active Goals only. use all the design instructions, static HTML code and screenshot in the ./specs/design/orange/edit_existing_goal folder. Add an edit button for each active goal in the main view. Make the checked button of the Completed Goals column clickable so a user can uncheck a goal and put it back in the Active Goals column \\(in case he made a mistake while completing a goal\\)\" --json --short-name \"edit-goal-uncheck\" \"Edit Goal and Uncheck Completed\")",
+      "Bash(ls:*)",
+      "Bash(powershell.exe -File .specify/scripts/powershell/check-prerequisites.ps1 -Json -RequireTasks -IncludeTasks 2>&1)",
+      "Bash(curl -fsSL https://bun.sh/install)",
+      "Bash(bash)",
+      "Bash(pwsh -File .specify/scripts/powershell/create-new-feature.ps1 \"Create a demo/showcase mode for this Next.js app that replaces all Postgres database calls with a localStorage-backed mock data layer, so the app can run fully in the browser without any backend or database.\" -Json -ShortName \"demo-mode\")",
+      "Bash(find /c/Users/rlond/Documents/GitHub/doit_speckit-claude -name *schema* -o -name *migration* -o -name *.sql)",
+      "PowerShell(.specify/scripts/powershell/create-new-feature.ps1 \"initial app setup - This application is a goal tracking web app called do it. There should be two columns. a left one where current goals are shown along with how many days left the user has to achieve the goal and a right one where completed goals are. Each goal can be checked using a checkbox and then either moved to the completed column or permanently deleted. To add new goals, a user can click on a button to open a new goal form in a modal title and end date fields. Goals reaching their end date within 3 days are highlighted. For the UI theme, use the design files in /design/orange folders. For storage, use an environment variable to switch between localStorage \\(demo mode\\) and Postgres \\(production mode\\)\" -Json -ShortName \"goal-tracker-setup\" \"Initial App Setup\")"
+    ]
+  }
+}

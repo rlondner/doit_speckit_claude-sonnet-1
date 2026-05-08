@@ -1,0 +1,10 @@
+{
+  "env" : {
+      "OTEL_RESOURCE_ATTRIBUTES": "service.name=claude-code-cli,deployment.environment=local-dev-msi,service.instance.id=doit_speckit"
+  }, 
+  "permissions": {
+    "allow": [
+      "Bash(powershell.exe -File \".specify/scripts/powershell/check-prerequisites.ps1\" -Json -RequireTasks -IncludeTasks)"
+    ]
+  }
+}
