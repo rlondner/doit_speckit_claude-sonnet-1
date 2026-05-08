@@ -23,10 +23,10 @@ Web application — `backend/src/` (NestJS) and `frontend/src/` (Next.js App Rou
 
 **Purpose**: Initialize both workspace packages with correct tech stack and tooling.
 
-- [ ] T001 Initialize Next.js 14 App Router project with TypeScript in `frontend/` (npx create-next-app@latest --typescript --app --tailwind --src-dir --no-eslint frontend), then replace the generated tailwind config with Tailwind v4 `@import "tailwindcss"` approach by installing `tailwindcss@next` and `@tailwindcss/vite` or `@tailwindcss/postcss`; confirm `frontend/package.json` lists next, react, react-dom, typescript, date-fns, tailwindcss
-- [ ] T002 Initialize NestJS project in `backend/` (npx @nestjs/cli new backend --package-manager npm --strict), then install additional dependencies: `npm install @nestjs/swagger swagger-ui-express class-validator class-transformer pg`; confirm `backend/package.json` lists all required packages
-- [ ] T003 [P] Create `frontend/.env.example` with `NEXT_PUBLIC_STORAGE_MODE=demo` and `NEXT_PUBLIC_API_URL=http://localhost:3001` per quickstart.md
-- [ ] T004 [P] Create `backend/.env.example` with `DATABASE_URL=postgresql://user:password@localhost:5432/doit` and `PORT=3001` per quickstart.md
+- [X] T001 Initialize Next.js 14 App Router project with TypeScript in `frontend/` (npx create-next-app@latest --typescript --app --tailwind --src-dir --no-eslint frontend), then replace the generated tailwind config with Tailwind v4 `@import "tailwindcss"` approach by installing `tailwindcss@next` and `@tailwindcss/vite` or `@tailwindcss/postcss`; confirm `frontend/package.json` lists next, react, react-dom, typescript, date-fns, tailwindcss
+- [X] T002 Initialize NestJS project in `backend/` (npx @nestjs/cli new backend --package-manager npm --strict), then install additional dependencies: `npm install @nestjs/swagger swagger-ui-express class-validator class-transformer pg`; confirm `backend/package.json` lists all required packages
+- [X] T003 [P] Create `frontend/.env.example` with `NEXT_PUBLIC_STORAGE_MODE=demo` and `NEXT_PUBLIC_API_URL=http://localhost:3001` per quickstart.md
+- [X] T004 [P] Create `backend/.env.example` with `DATABASE_URL=postgresql://user:password@localhost:5432/doit` and `PORT=3001` per quickstart.md
 
 **Checkpoint**: Both workspace packages initialize and run (`npm run dev` in frontend, `npm run start:dev` in backend)
 
@@ -38,13 +38,13 @@ Web application — `backend/src/` (NestJS) and `frontend/src/` (Next.js App Rou
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T005 Define `Goal`, `GoalStatus`, `CreateGoalInput`, `UpdateGoalInput`, and `StorageAdapter` TypeScript types exactly as specified in data-model.md in `frontend/src/lib/storage/types.ts`
-- [ ] T006 [P] Implement `daysRemaining`, `isUrgent`, and `daysLabel` functions using `differenceInCalendarDays` from date-fns v3 as specified in research.md section 2 in `frontend/src/lib/date-utils.ts`
-- [ ] T007 Configure Tailwind v4 `@theme` block with the full "Radiant Editorial" orange palette (all `--color-*`, `--font-sans`, and `--radius-*` tokens) as specified in research.md section 1 in `frontend/src/app/globals.css`; the file must start with `@import "tailwindcss";` then the `@theme { }` block
-- [ ] T008 [P] Set up Next.js root layout loading Plus Jakarta Sans from Google Fonts via `<link>` in `<head>` and applying `font-sans bg-background text-foreground` body classes in `frontend/src/app/layout.tsx`
-- [ ] T009 Install shadcn/ui components from within `frontend/` directory: `npx shadcn@latest init` (New York style, Tailwind v4), then `npx shadcn@latest add button dialog checkbox input label badge card`; generated files land in `frontend/src/components/ui/`
-- [ ] T010 Implement `LocalStorageAdapter` that reads/writes a `Goal[]` JSON array under the `"doit_goals"` key, uses `crypto.randomUUID()` for IDs, and handles `localStorage` unavailability by throwing a descriptive error, as specified in data-model.md localStorage schema in `frontend/src/lib/storage/local-storage-adapter.ts`
-- [ ] T011 Implement `createStorageAdapter()` factory that reads `process.env.NEXT_PUBLIC_STORAGE_MODE` and returns a `LocalStorageAdapter` for `"demo"` or an `ApiStorageAdapter` for `"production"`, with `"demo"` as the default, as specified in research.md section 4 in `frontend/src/lib/storage/factory.ts`
+- [X] T005 Define `Goal`, `GoalStatus`, `CreateGoalInput`, `UpdateGoalInput`, and `StorageAdapter` TypeScript types exactly as specified in data-model.md in `frontend/src/lib/storage/types.ts`
+- [X] T006 [P] Implement `daysRemaining`, `isUrgent`, and `daysLabel` functions using `differenceInCalendarDays` from date-fns v3 as specified in research.md section 2 in `frontend/src/lib/date-utils.ts`
+- [X] T007 Configure Tailwind v4 `@theme` block with the full "Radiant Editorial" orange palette (all `--color-*`, `--font-sans`, and `--radius-*` tokens) as specified in research.md section 1 in `frontend/src/app/globals.css`; the file must start with `@import "tailwindcss";` then the `@theme { }` block
+- [X] T008 [P] Set up Next.js root layout loading Plus Jakarta Sans from Google Fonts via `<link>` in `<head>` and applying `font-sans bg-background text-foreground` body classes in `frontend/src/app/layout.tsx`
+- [X] T009 Install shadcn/ui components from within `frontend/` directory: `npx shadcn@latest init` (New York style, Tailwind v4), then `npx shadcn@latest add button dialog checkbox input label badge card`; generated files land in `frontend/src/components/ui/`
+- [X] T010 Implement `LocalStorageAdapter` that reads/writes a `Goal[]` JSON array under the `"doit_goals"` key, uses `crypto.randomUUID()` for IDs, and handles `localStorage` unavailability by throwing a descriptive error, as specified in data-model.md localStorage schema in `frontend/src/lib/storage/local-storage-adapter.ts`
+- [X] T011 Implement `createStorageAdapter()` factory that reads `process.env.NEXT_PUBLIC_STORAGE_MODE` and returns a `LocalStorageAdapter` for `"demo"` or an `ApiStorageAdapter` for `"production"`, with `"demo"` as the default, as specified in research.md section 4 in `frontend/src/lib/storage/factory.ts`
 
 **Checkpoint**: Foundation ready — user story implementation can now begin.
 
@@ -56,10 +56,10 @@ Web application — `backend/src/` (NestJS) and `frontend/src/` (Next.js App Rou
 
 **Independent Test**: Open the app in demo mode with pre-seeded goals in localStorage (`localStorage.setItem("doit_goals", JSON.stringify([...]))`). Verify: goals appear in left column with correct countdown labels; goals ≤ 3 days show yellow highlight; checking a goal reveals Complete and Delete buttons; clicking Complete removes the goal from the left column; clicking Delete removes it entirely.
 
-- [ ] T012 [US1] Create `GoalCard` component that accepts a `Goal` prop and renders: title (truncated to one line via Tailwind `truncate`), days-remaining label from `daysLabel()`, yellow urgent background (`bg-urgent border border-urgent-border`) when `isUrgent()` is true, a shadcn `Checkbox`, and — when the checkbox is checked — two shadcn `Button` actions ("Mark Complete" and "Delete") that call `onComplete(id)` and `onDelete(id)` callback props in `frontend/src/components/GoalCard.tsx`
-- [ ] T013 [US1] Create `GoalColumn` component that accepts `title: string`, `goals: Goal[]`, `emptyMessage: string`, and optional `onComplete`/`onDelete` callbacks; renders the column heading, maps goals to `GoalCard` components (passing callbacks through), and shows `emptyMessage` when the goals array is empty, using tonal background (`bg-muted rounded-xl p-4`) for section separation in `frontend/src/components/GoalColumn.tsx`
-- [ ] T014 [US1] Implement the dashboard page: call `createStorageAdapter()` once, load all goals into React state via `useEffect`, split into `activeGoals` (status === 'active') and `completedGoals` (status === 'completed'), and render a two-column layout (`grid grid-cols-2 gap-6`) with the left `GoalColumn` showing active goals in `frontend/src/app/page.tsx`; use `'use client'` directive since the page uses React state and localStorage
-- [ ] T015 [US1] Wire up `onComplete` and `onDelete` handlers in `frontend/src/app/page.tsx`: `onComplete` calls `adapter.updateGoal(id, { status: 'completed' })` then refreshes goal state; `onDelete` calls `adapter.deleteGoal(id)` then refreshes goal state — all without page reload
+- [X] T012 [US1] Create `GoalCard` component that accepts a `Goal` prop and renders: title (truncated to one line via Tailwind `truncate`), days-remaining label from `daysLabel()`, yellow urgent background (`bg-urgent border border-urgent-border`) when `isUrgent()` is true, a shadcn `Checkbox`, and — when the checkbox is checked — two shadcn `Button` actions ("Mark Complete" and "Delete") that call `onComplete(id)` and `onDelete(id)` callback props in `frontend/src/components/GoalCard.tsx`
+- [X] T013 [US1] Create `GoalColumn` component that accepts `title: string`, `goals: Goal[]`, `emptyMessage: string`, and optional `onComplete`/`onDelete` callbacks; renders the column heading, maps goals to `GoalCard` components (passing callbacks through), and shows `emptyMessage` when the goals array is empty, using tonal background (`bg-muted rounded-xl p-4`) for section separation in `frontend/src/components/GoalColumn.tsx`
+- [X] T014 [US1] Implement the dashboard page: call `createStorageAdapter()` once, load all goals into React state via `useEffect`, split into `activeGoals` (status === 'active') and `completedGoals` (status === 'completed'), and render a two-column layout (`grid grid-cols-2 gap-6`) with the left `GoalColumn` showing active goals in `frontend/src/app/page.tsx`; use `'use client'` directive since the page uses React state and localStorage
+- [X] T015 [US1] Wire up `onComplete` and `onDelete` handlers in `frontend/src/app/page.tsx`: `onComplete` calls `adapter.updateGoal(id, { status: 'completed' })` then refreshes goal state; `onDelete` calls `adapter.deleteGoal(id)` then refreshes goal state — all without page reload
 
 **Checkpoint**: US1 fully functional — active goals visible, urgency highlighted, complete/delete actions work.
 
@@ -71,8 +71,8 @@ Web application — `backend/src/` (NestJS) and `frontend/src/` (Next.js App Rou
 
 **Independent Test**: Starting from empty localStorage, click "Add Goal," enter a title and end date, submit — confirm the modal closes and the goal appears in the left column with a correct days-remaining label. Test validation by submitting with blank title (expect error), submitting with blank date (expect error), and clicking Cancel (expect no goal created).
 
-- [ ] T016 [US2] Create `AddGoalModal` component using shadcn `Dialog`, `Input`, and `Button`; include a controlled title field and a date `Input` (`type="date"`); show inline validation errors ("Title is required", "End date is required") when fields are blank on submit; call `onSubmit({ title, endDate })` callback prop with validated values and `onClose` prop to close the modal in `frontend/src/components/AddGoalModal.tsx`
-- [ ] T017 [US2] Add an "Add Goal" `Button` (orange gradient primary style using `bg-gradient-to-r from-primary to-primary-dark text-primary-fg`) above the left column in `frontend/src/app/page.tsx`; wire it to open `AddGoalModal`; on modal submit call `adapter.createGoal(input)` then refresh goal state so the new goal appears immediately without page reload
+- [X] T016 [US2] Create `AddGoalModal` component using shadcn `Dialog`, `Input`, and `Button`; include a controlled title field and a date `Input` (`type="date"`); show inline validation errors ("Title is required", "End date is required") when fields are blank on submit; call `onSubmit({ title, endDate })` callback prop with validated values and `onClose` prop to close the modal in `frontend/src/components/AddGoalModal.tsx`
+- [X] T017 [US2] Add an "Add Goal" `Button` (orange gradient primary style using `bg-gradient-to-r from-primary to-primary-dark text-primary-fg`) above the left column in `frontend/src/app/page.tsx`; wire it to open `AddGoalModal`; on modal submit call `adapter.createGoal(input)` then refresh goal state so the new goal appears immediately without page reload
 
 **Checkpoint**: US1 + US2 both functional — goals can be created and then managed.
 
@@ -84,8 +84,8 @@ Web application — `backend/src/` (NestJS) and `frontend/src/` (Next.js App Rou
 
 **Independent Test**: Mark at least one active goal as complete, then verify it appears in the right column and no longer appears in the left column. Reload the page and verify the completed goal persists in the right column. Confirm an empty state message ("No completed goals yet") shows when no goals are completed.
 
-- [ ] T018 [P] [US3] Update `GoalColumn` in `frontend/src/components/GoalColumn.tsx` to accept an optional `readonly?: boolean` prop; when `readonly` is true, render goals without checkbox or action buttons — show only the goal title (completed goals are read-only per spec assumption); confirm the empty state message renders correctly when `goals` is empty
-- [ ] T019 [US3] Integrate the completed goals column into the dashboard in `frontend/src/app/page.tsx` by passing `completedGoals` to a second `GoalColumn` in the right grid column with `title="Completed"`, `emptyMessage="No completed goals yet"`, and `readonly={true}`
+- [X] T018 [P] [US3] Update `GoalColumn` in `frontend/src/components/GoalColumn.tsx` to accept an optional `readonly?: boolean` prop; when `readonly` is true, render goals without checkbox or action buttons — show only the goal title (completed goals are read-only per spec assumption); confirm the empty state message renders correctly when `goals` is empty
+- [X] T019 [US3] Integrate the completed goals column into the dashboard in `frontend/src/app/page.tsx` by passing `completedGoals` to a second `GoalColumn` in the right grid column with `title="Completed"`, `emptyMessage="No completed goals yet"`, and `readonly={true}`
 
 **Checkpoint**: Both columns fully functional — goals flow from left (active) to right (completed) and the right column persists and displays correctly.
 
@@ -97,15 +97,15 @@ Web application — `backend/src/` (NestJS) and `frontend/src/` (Next.js App Rou
 
 **Independent Test**: Start the backend with `DATABASE_URL` set, set frontend env to `NEXT_PUBLIC_STORAGE_MODE=production`, add/complete/delete goals, then verify data persists across browser refreshes and is stored in PostgreSQL. Switch back to demo mode and verify localStorage is used instead.
 
-- [ ] T020 [P] [US4] Create NestJS `Goal` entity class matching the PostgreSQL schema from data-model.md (id UUID, title VARCHAR(255), endDate DATE mapped to `end_date`, status VARCHAR(16), createdAt TIMESTAMPTZ mapped to `created_at`) in `backend/src/goals/entities/goal.entity.ts`
-- [ ] T021 [P] [US4] Create `CreateGoalDto` with `@IsString() @MinLength(1) @MaxLength(255)` on `title` and `@IsDateString()` on `endDate`, plus `@ApiProperty` decorators from `@nestjs/swagger` as shown in research.md section 3 in `backend/src/goals/dto/create-goal.dto.ts`
-- [ ] T022 [P] [US4] Create `UpdateGoalDto` with `@IsIn(['active', 'completed'])` on `status` and `@ApiProperty` decorator in `backend/src/goals/dto/update-goal.dto.ts`
-- [ ] T023 [US4] Implement `GoalsService` that uses the `pg` `Pool` (connection string from `process.env.DATABASE_URL`) to implement: `listGoals()` → `SELECT * FROM goals`, `createGoal(dto)` → `INSERT INTO goals`, `updateGoal(id, dto)` → `UPDATE goals SET status WHERE id`, `deleteGoal(id)` → `DELETE FROM goals WHERE id`; map snake_case DB columns to camelCase TypeScript fields in `backend/src/goals.service.ts`
-- [ ] T024 [US4] Implement `GoalsController` with routes matching `contracts/openapi.yaml`: `GET /goals` (200), `POST /goals` (201), `PATCH /goals/:id` (200/404), `DELETE /goals/:id` (204/404); use `@nestjs/swagger` `@ApiTags`, `@ApiOperation`, `@ApiResponse` decorators; use `@nestjs/common` `NotFoundException` for 404s in `backend/src/goals/goals.controller.ts`
-- [ ] T025 [US4] Create `GoalsModule` that provides and exports `GoalsService` and declares `GoalsController` in `backend/src/goals/goals.module.ts`
-- [ ] T026 [US4] Update `AppModule` to import `GoalsModule` in `backend/src/app.module.ts`
-- [ ] T027 [US4] Configure `main.ts` with `app.enableCors()`, global `ValidationPipe({ whitelist: true, transform: true })`, Swagger bootstrap using `DocumentBuilder` as shown in research.md section 3 (title "Do It — Goal Tracker API", version "1.0.0"), `SwaggerModule.setup('api/docs', app, document)`, and `app.listen(process.env.PORT ?? 3001)` in `backend/src/main.ts`
-- [ ] T028 [US4] Implement `ApiStorageAdapter` that calls the NestJS REST API using `fetch`: `listGoals()` → `GET /goals`, `createGoal(input)` → `POST /goals`, `updateGoal(id, input)` → `PATCH /goals/:id`, `deleteGoal(id)` → `DELETE /goals/:id`; base URL read from constructor parameter (provided by factory.ts as `process.env.NEXT_PUBLIC_API_URL`) in `frontend/src/lib/storage/api-storage-adapter.ts`
+- [X] T020 [P] [US4] Create NestJS `Goal` entity class matching the PostgreSQL schema from data-model.md (id UUID, title VARCHAR(255), endDate DATE mapped to `end_date`, status VARCHAR(16), createdAt TIMESTAMPTZ mapped to `created_at`) in `backend/src/goals/entities/goal.entity.ts`
+- [X] T021 [P] [US4] Create `CreateGoalDto` with `@IsString() @MinLength(1) @MaxLength(255)` on `title` and `@IsDateString()` on `endDate`, plus `@ApiProperty` decorators from `@nestjs/swagger` as shown in research.md section 3 in `backend/src/goals/dto/create-goal.dto.ts`
+- [X] T022 [P] [US4] Create `UpdateGoalDto` with `@IsIn(['active', 'completed'])` on `status` and `@ApiProperty` decorator in `backend/src/goals/dto/update-goal.dto.ts`
+- [X] T023 [US4] Implement `GoalsService` that uses the `pg` `Pool` (connection string from `process.env.DATABASE_URL`) to implement: `listGoals()` → `SELECT * FROM goals`, `createGoal(dto)` → `INSERT INTO goals`, `updateGoal(id, dto)` → `UPDATE goals SET status WHERE id`, `deleteGoal(id)` → `DELETE FROM goals WHERE id`; map snake_case DB columns to camelCase TypeScript fields in `backend/src/goals.service.ts`
+- [X] T024 [US4] Implement `GoalsController` with routes matching `contracts/openapi.yaml`: `GET /goals` (200), `POST /goals` (201), `PATCH /goals/:id` (200/404), `DELETE /goals/:id` (204/404); use `@nestjs/swagger` `@ApiTags`, `@ApiOperation`, `@ApiResponse` decorators; use `@nestjs/common` `NotFoundException` for 404s in `backend/src/goals/goals.controller.ts`
+- [X] T025 [US4] Create `GoalsModule` that provides and exports `GoalsService` and declares `GoalsController` in `backend/src/goals/goals.module.ts`
+- [X] T026 [US4] Update `AppModule` to import `GoalsModule` in `backend/src/app.module.ts`
+- [X] T027 [US4] Configure `main.ts` with `app.enableCors()`, global `ValidationPipe({ whitelist: true, transform: true })`, Swagger bootstrap using `DocumentBuilder` as shown in research.md section 3 (title "Do It — Goal Tracker API", version "1.0.0"), `SwaggerModule.setup('api/docs', app, document)`, and `app.listen(process.env.PORT ?? 3001)` in `backend/src/main.ts`
+- [X] T028 [US4] Implement `ApiStorageAdapter` that calls the NestJS REST API using `fetch`: `listGoals()` → `GET /goals`, `createGoal(input)` → `POST /goals`, `updateGoal(id, input)` → `PATCH /goals/:id`, `deleteGoal(id)` → `DELETE /goals/:id`; base URL read from constructor parameter (provided by factory.ts as `process.env.NEXT_PUBLIC_API_URL`) in `frontend/src/lib/storage/api-storage-adapter.ts`
 
 **Checkpoint**: Full app functional in both demo (localStorage) and production (PostgreSQL via NestJS) modes.
 
@@ -115,10 +115,10 @@ Web application — `backend/src/` (NestJS) and `frontend/src/` (Next.js App Rou
 
 **Purpose**: Edge cases, design fidelity, and final validation against quickstart.md.
 
-- [ ] T029 [P] Add localStorage unavailability error handling in `frontend/src/lib/storage/local-storage-adapter.ts`: wrap all `localStorage` calls in try/catch; if `localStorage` is not accessible (e.g., private browsing restrictions), surface a descriptive error message in the UI by throwing a typed `StorageUnavailableError` that page.tsx can catch and display
-- [ ] T030 [P] Add overdue-goal edge case label: update `daysLabel()` in `frontend/src/lib/date-utils.ts` to return `"X days overdue"` for negative values (already specified in research.md section 2) — verify the `GoalCard` urgency highlight activates for overdue goals (daysRemaining < 0 satisfies `<= 3`)
-- [ ] T031 [P] Add mobile-responsive layout to `frontend/src/app/page.tsx`: change the two-column grid to stack vertically on small screens (`grid-cols-1 md:grid-cols-2`) so the app is usable at ≥ 320px viewport width per plan.md constraint
-- [ ] T032 Run quickstart.md validation: follow demo mode steps (cd frontend, npm install, cp .env.example .env.local, npm run dev), verify the app loads at localhost:3000 in demo mode with no network errors; then follow production mode steps, verify Swagger UI accessible at localhost:3001/api/docs
+- [X] T029 [P] Add localStorage unavailability error handling in `frontend/src/lib/storage/local-storage-adapter.ts`: wrap all `localStorage` calls in try/catch; if `localStorage` is not accessible (e.g., private browsing restrictions), surface a descriptive error message in the UI by throwing a typed `StorageUnavailableError` that page.tsx can catch and display
+- [X] T030 [P] Add overdue-goal edge case label: update `daysLabel()` in `frontend/src/lib/date-utils.ts` to return `"X days overdue"` for negative values (already specified in research.md section 2) — verify the `GoalCard` urgency highlight activates for overdue goals (daysRemaining < 0 satisfies `<= 3`)
+- [X] T031 [P] Add mobile-responsive layout to `frontend/src/app/page.tsx`: change the two-column grid to stack vertically on small screens (`grid-cols-1 md:grid-cols-2`) so the app is usable at ≥ 320px viewport width per plan.md constraint
+- [X] T032 Run quickstart.md validation: follow demo mode steps (cd frontend, npm install, cp .env.example .env.local, npm run dev), verify the app loads at localhost:3000 in demo mode with no network errors; then follow production mode steps, verify Swagger UI accessible at localhost:3001/api/docs
 
 ---
 
